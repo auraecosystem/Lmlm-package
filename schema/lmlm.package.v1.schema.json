@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lmlm.dev/schemas/lmlm.package.v1.schema.json",
+  "$id": "urn:lmlm:schema:lmlm.package:v1",
   "title": "LMLM Package Manifest",
   "description": "Manifest contract for schema lmlm.package/v1, defined by LPS-001.",
   "type": "object",
