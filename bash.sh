@@ -1,3 +1,6 @@
+go test ./...
+
+go run ./cmd/lmlm-pkg-validate ./lmlm.package.yaml
 lmlm pkg init
 lmlm pkg inspect
 lmlm pkg validate
