@@ -1,3 +1,5 @@
+# Example manifest metadata. This fixture does not include model or tokenizer payload files.
+# Before publishing payloads, add each real package-relative artifact path and its SHA-256 digest.
 schema: lmlm.package/v1
 
 package:
@@ -18,33 +20,27 @@ compatibility:
 components:
   models:
     - id: neural-engine-main
-      path: models/main.gguf
       format: gguf
       quantization: Q4_0
-
   tokenizers:
     - id: neural-tokenizer
-      path: tokenizer/
 
 dependencies:
   - id: qubuhub.tokenizer-core
     version: ">=1.0.0 <2.0.0"
-
   - id: qubuhub.tensor-backend
     version: ">=2.0.0 <3.0.0"
 
 capabilities:
-  - inference
-  - text-generation
-  - multimodal
+  requested:
+    - inference
+    - text-generation
+    - multimodal
 
 execution:
-  entrypoint: runtime/inference
   sandbox: required
   network: denied
 
 integrity:
   algorithm: sha256
-  artifacts:
-    - path: models/main.gguf
-      digest: REPLACE_WITH_REAL_SHA256
+  artifacts: []
