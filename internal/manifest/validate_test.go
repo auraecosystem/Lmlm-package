@@ -49,6 +49,16 @@ integrity:
 	}
 }
 
+func TestValidateRepositoryManifest(t *testing.T) {
+	manifestYAML, err := os.ReadFile("../../manifest.yaml")
+	if err != nil {
+		t.Fatalf("read repository manifest: %v", err)
+	}
+	if err := ValidateYAML(manifestYAML, loadSchema(t)); err != nil {
+		t.Fatalf("repository manifest must satisfy the canonical schema: %v", err)
+	}
+}
+
 func TestValidateYAMLRejectsInvalidManifests(t *testing.T) {
 	schema := loadSchema(t)
 	tests := []struct {
@@ -134,5 +144,15 @@ func TestValidateYAMLRejectsMalformedYAML(t *testing.T) {
 	err := ValidateYAML([]byte("schema: [unterminated"), loadSchema(t))
 	if err == nil {
 		t.Fatal("expected YAML parsing error")
+	}
+}
+
+func TestValidateYAMLRejectsMultipleDocuments(t *testing.T) {
+	manifest := []byte(`schema: lmlm.package/v1
+---
+schema: lmlm.package/v1
+`)
+	if err := ValidateYAML(manifest, loadSchema(t)); err == nil {
+		t.Fatal("expected multiple YAML documents to be rejected")
 	}
 }
