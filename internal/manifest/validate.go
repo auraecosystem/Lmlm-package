@@ -9,7 +9,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-const schemaURI = "https://lmlm.dev/schemas/lmlm.package.v1.schema.json"
+const schemaURI = "urn:lmlm:schema:lmlm.package:v1"
 
 // ValidateYAML validates a YAML manifest against the supplied LPS v1 JSON Schema.
 // It does not resolve dependencies, download artifacts, or grant requested capabilities.
