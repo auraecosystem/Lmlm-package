@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lmlm.dev/schemas/lmlm.package.v1.schema.json",
+  "title": "LMLM Package Manifest",
+  "description": "Manifest contract for schema lmlm.package/v1, defined by LPS-001.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "package", "kind", "compatibility", "dependencies", "capabilities", "execution", "integrity"],
+  "properties": {
+    "schema": { "const": "lmlm.package/v1" },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "version"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$" },
+        "description": { "type": "string" },
+        "license": { "type": "string", "minLength": 1 }
+      }
+    },
+    "kind": {
+      "enum": ["model", "tokenizer", "dataset", "adapter", "runtime", "agent", "tool", "backend", "workflow", "library"]
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lmlm_runtime"],
+      "properties": {
+        "lmlm_runtime": { "type": "string", "minLength": 1 },
+        "architectures": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "operating_systems": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "backends": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "quantization": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "memory_mb": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$" },
+          "version": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "optional": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "models": { "$ref": "#/$defs/components" },
+        "tokenizers": { "$ref": "#/$defs/components" },
+        "datasets": { "$ref": "#/$defs/components" },
+        "adapters": { "$ref": "#/$defs/components" },
+        "tools": { "$ref": "#/$defs/components" }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested"],
+      "properties": {
+        "requested": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sandbox", "network"],
+      "properties": {
+        "sandbox": { "enum": ["required", "recommended", "disabled"] },
+        "network": { "enum": ["denied", "allowed"] }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "artifacts"],
+      "properties": {
+        "algorithm": { "const": "sha256" },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+              "size": { "type": "integer", "minimum": 0 },
+              "media_type": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "minLength": 1 },
+          "format": { "type": "string", "minLength": 1 },
+          "digest": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+        }
+      }
+    }
+  }
+}
