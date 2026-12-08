@@ -1,0 +1,50 @@
+schema: lmlm.package/v1
+
+package:
+  id: qubuhub.neural-engine
+  name: NeuralEngine
+  version: 1.2.0
+  description: Multimodal neural inference engine
+  license: Apache-2.0
+
+kind: runtime
+
+compatibility:
+  lmlm_runtime: ">=1.0.0 <2.0.0"
+  architectures:
+    - x86_64
+    - aarch64
+
+components:
+  models:
+    - id: neural-engine-main
+      path: models/main.gguf
+      format: gguf
+      quantization: Q4_0
+
+  tokenizers:
+    - id: neural-tokenizer
+      path: tokenizer/
+
+dependencies:
+  - id: qubuhub.tokenizer-core
+    version: ">=1.0.0 <2.0.0"
+
+  - id: qubuhub.tensor-backend
+    version: ">=2.0.0 <3.0.0"
+
+capabilities:
+  - inference
+  - text-generation
+  - multimodal
+
+execution:
+  entrypoint: runtime/inference
+  sandbox: required
+  network: denied
+
+integrity:
+  algorithm: sha256
+  artifacts:
+    - path: models/main.gguf
+      digest: REPLACE_WITH_REAL_SHA256
